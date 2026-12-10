@@ -21,6 +21,11 @@
 - In 2025–2026 the Rada changed its behaviour and the old model began to over-predict passes. Retraining on early IX restores F1 from 0.76 to 0.83.
 - Most of the signal comes from the vote type (final vote, first reading, amendment) and the pass rate of the previous five sitting days. The title text adds a smaller part on top.
 
+<p align="center">
+  <img src="pictures/ml_pass_rate_by_year.png" width="49%" alt="Real and predicted pass rate by year">
+  <img src="pictures/ml_champion_vs_challenger.png" width="49%" alt="Champion and challenger on late IX">
+</p>
+
 ## Architecture
 
 ```mermaid
@@ -81,6 +86,19 @@ Everything runs on Databricks Free Edition (serverless compute).
 - **Selected model:** logistic regression on text + context, chosen by F1 on VIII validation.
 - **MLflow:** every run is logged. The model is registered in Unity Catalog as `rada_vote_pass_model` with the aliases `@champion` and `@challenger`.
 
+## Highlights from the EDA
+
+<p align="center">
+  <img src="pictures/eda_pass_rate_by_vote_type.png" width="49%" alt="Pass rate by vote type">
+  <img src="pictures/eda_faction_correlation.png" width="49%" alt="Voting alignment between factions">
+</p>
+
+- Amendments pass in 3.7% of cases and final readings in 69.4% (Convocation VIII).
+- In July 2019 the Rada held 3,156 votes in one month, mostly amendments to the Electoral Code.
+- Factions rarely vote "against". They block bills by not voting while present.
+
+All charts are in [`pictures/`](pictures).
+
 ## Data quality findings
 
 - VIII IDs carry a `08` suffix and IX IDs do not. Both are normalised in silver.
@@ -94,6 +112,15 @@ Everything runs on Databricks Free Edition (serverless compute).
 - A vote title is a weak signal, because outcomes also depend on politics.
 - Votes with 150–225 "for" and no recorded result are excluded.
 - Late VIII is dominated by marathon days of amendments, which makes the data distribution uneven.
+
+## Team
+
+| | Member | Part |
+|---|---|---|
+| 🔍 | [Viktoriia Lushpak](https://github.com/linyvez) | EDA |
+| 🛠️ | [Oleksandra Shergina](https://github.com/shshrg) | ETL pipeline |
+| 🤖 | [Maksym Hobela](https://github.com/MaksHobela) | ML model |
+| 📊 | [Volodymyr Yanishevskyi](https://github.com/vovaw123) | Dashboard & Genie |
 
 ---
 
